@@ -17,7 +17,7 @@
 </head> <body>
   <h2>Chicken Coop</h2>
   <div class="updated">
-    Page pushed: 03:30 PM, Dec 16
+    Page pushed: 03:33 PM, Dec 16
   </div>
 
   <div class="card">
@@ -34,27 +34,27 @@
 
   <div class="card">
     <h3>Coop Nest</h3>
-    <img src="chicken1.jpg?t=1797453018" alt="Coop Nest">
+    <img src="chicken1.jpg?t=1797453212" alt="Coop Nest">
   </div>
 
   <div class="card">
     <h3>Coop Inside</h3>
-    <img src="chicken2.jpg?t=1797453018" alt="Coop Inside">
+    <img src="chicken2.jpg?t=1797453212" alt="Coop Inside">
   </div>
 
   <div class="card">
     <h3>Coop Outside</h3>
-    <img src="chicken3.jpg?t=1797453018" alt="Coop Outside">
+    <img src="chicken3.jpg?t=1797453212" alt="Coop Outside">
   </div>
 </body> <script>
-  if (!sessionStorage.getItem('notified')) {
-    sessionStorage.setItem('notified', 'true');
+  if (!sessionStorage.getItem('notified_chickens')) {
+    sessionStorage.setItem('notified_chickens', 'true');
     const scriptUrl = 'https://script.google.com/macros/s/AKfycbxX7qSkPWjh8-sAlFFyJxGBVocPCjPmWcGBTnrGmF9VsPrWg4H0tf2m34A7U3xKAUJDIA/exec';
     const sendLog = (place) => {
       fetch(scriptUrl, {
         method: 'POST',
         mode: 'no-cors',
-        body: JSON.stringify({ location: place, device: navigator.platform })
+        body: JSON.stringify({ page: 'chickens', location: place, device: navigator.platform })
       });
     };
 
