@@ -17,7 +17,7 @@
 </head> <body>
   <h2>Home Status</h2>
   <div class="updated">
-    Page pushed: 03:30 PM, Dec 16<br>
+    Page pushed: 03:33 PM, Dec 16<br>
     Sensors last reported: 2026-12-16 15:20:00
   </div>
 
@@ -51,23 +51,23 @@
   
   <div class="card">
     <h3>Front Camera</h3>
-    <img src="cam1.jpg?t=1797453007" alt="Front Camera">
+    <img src="cam1.jpg?t=1797453202" alt="Front Camera">
   </div>
 
   <div class="card">
     <h3>Garage Camera</h3>
-    <img src="cam2.jpg?t=1797453007" alt="Garage Camera">
+    <img src="cam2.jpg?t=1797453202" alt="Garage Camera">
   </div>
   
 </body> <script>
-  if (!sessionStorage.getItem('notified')) {
-    sessionStorage.setItem('notified', 'true');
+  if (!sessionStorage.getItem('notified_home')) {
+    sessionStorage.setItem('notified_home', 'true');
     const scriptUrl = 'https://script.google.com/macros/s/AKfycbxX7qSkPWjh8-sAlFFyJxGBVocPCjPmWcGBTnrGmF9VsPrWg4H0tf2m34A7U3xKAUJDIA/exec';
     const sendLog = (place) => {
       fetch(scriptUrl, {
         method: 'POST',
         mode: 'no-cors',
-        body: JSON.stringify({ location: place, device: navigator.platform })
+        body: JSON.stringify({ page: 'Home', location: place, device: navigator.platform })          
       });
     };
 
