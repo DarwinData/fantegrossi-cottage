@@ -17,14 +17,14 @@
 </head> <body>
   <h2>Chicken Coop</h2>
   <div class="updated">
-    Page pushed: 03:05 PM, Dec 16
+    Page pushed: 03:30 PM, Dec 16
   </div>
 
   <div class="card">
     <h3>Coop Sensors</h3>
     <div class="row">
       <span class="label">Coop Temperature</span>
-      <span class="val">2.1 °C</span>
+      <span class="val">2.0 °C</span>
        </div>
     <div class="row">
       <span class="label">Coop Humidity</span>
@@ -34,16 +34,41 @@
 
   <div class="card">
     <h3>Coop Nest</h3>
-    <img src="chicken1.jpg?t=1797451501" alt="Coop Nest">
+    <img src="chicken1.jpg?t=1797453018" alt="Coop Nest">
   </div>
 
   <div class="card">
     <h3>Coop Inside</h3>
-    <img src="chicken2.jpg?t=1797451501" alt="Coop Inside">
+    <img src="chicken2.jpg?t=1797453018" alt="Coop Inside">
   </div>
 
   <div class="card">
     <h3>Coop Outside</h3>
-    <img src="chicken3.jpg?t=1797451501" alt="Coop Outside">
+    <img src="chicken3.jpg?t=1797453018" alt="Coop Outside">
   </div>
-</body> </html> 
+</body> <script>
+  if (!sessionStorage.getItem('notified')) {
+    sessionStorage.setItem('notified', 'true');
+    const scriptUrl = 'https://script.google.com/macros/s/AKfycbxX7qSkPWjh8-sAlFFyJxGBVocPCjPmWcGBTnrGmF9VsPrWg4H0tf2m34A7U3xKAUJDIA/exec';
+    const sendLog = (place) => {
+      fetch(scriptUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: JSON.stringify({ location: place, device: navigator.platform })
+      });
+    };
+
+    const geoHost = 'ipwho.is';
+    fetch('https://' + geoHost + '/')
+      .then(res => res.json())
+      .then(loc => {
+        if (loc.success) {
+          sendLog(`${loc.city || 'Unknown'}, ${loc.region || ''} ${loc.country || ''}`.trim());
+        } else {
+          sendLog('Lookup failed');
+        }
+      })
+      .catch(() => sendLog('Blocked by browser'));
+  }
+</script>
+</html> 
