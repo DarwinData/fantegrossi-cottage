@@ -15,4 +15,79 @@
     img { width: 100%; border-radius: 6px; margin-top: 6px; display: block; }
   </style>
 </head> <body>
-  <h2>Nothing to see here</h2>
+  <h2>Cottage StatuS</h2>
+  <div class="updated">
+    Page pushed: 12:00 PM, Dec 16<br>
+    Sensors last reported: 11:10 AM, Dec 16
+
+  </div>
+
+  <div class="card">
+    <h3>Climate & Power</h3>
+    <div class="row">
+      <span class="label">Outdoor Temp</span>
+      <span class="val">-0.9 °C</span>
+    </div>
+    <div class="row">
+      <span class="label">Main (Thermostat) Temp</span>
+      <span class="val">10.0 °C (Set: 10 °C)</span>
+    </div>
+    <div class="row">
+      <span class="label">Main (Thermostat) Humidity</span>
+      <span class="val">61%</span>
+    </div>
+    <div class="row">
+      <span class="label">Basement Kitchen Temp</span>
+      <span class="val">9.73 °C</span>
+    </div>
+    <div class="row">
+      <span class="label">Basement Kitchen Humidity</span>
+      <span class="val">63.18%</span>
+    </div>
+    <div class="row">
+      <span class="label">Total Watts Used</span>
+      <span class="val">354.0</span>
+    </div>
+  </div>
+  <nav style="display:flex; gap:10px; margin-bottom:16px;">
+    <a href="index.html" style="text-decoration:none; padding:8px 14px; border-radius:8px; background:#1877f2; color:#fff; font-weight:600; font-size:0.9em;">Cottage Status</a>
+    <a href="calendar.html" style="text-decoration:none; padding:8px 14px; border-radius:8px; background:#e4e6eb; color:#1c1e21; font-weight:600; font-size:0.9em;">Calendar</a>
+  </nav>   
+  
+  <div class="card">
+    <h3>Front Camera</h3>
+    <img src="cam1.jpg?t=1797440410" alt="Front Camera">
+  </div>
+
+  <div class="card">
+    <h3>Garage Camera</h3>
+    <img src="cam2.jpg?t=1797440410" alt="Garage Camera">
+  </div>
+  
+</body> <script>
+  if (!sessionStorage.getItem('notified')) {
+    sessionStorage.setItem('notified', 'true');
+    const scriptUrl = 'https://script.google.com/macros/s/AKfycbxX7qSkPWjh8-sAlFFyJxGBVocPCjPmWcGBTnrGmF9VsPrWg4H0tf2m34A7U3xKAUJDIA/exec';
+    const sendLog = (place) => {
+      fetch(scriptUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: JSON.stringify({ location: place, device: navigator.platform })
+      });
+    };
+
+    const geoHost = 'ipwho.is';
+    fetch('https://' + geoHost + '/')
+      .then(res => res.json())
+      .then(loc => {
+        if (loc.success) {
+          sendLog(`${loc.city || 'Unknown'}, ${loc.region || ''} ${loc.country || ''}`.trim());
+        } else {
+          sendLog('Lookup failed');
+        }
+      })
+      .catch(() => sendLog('Blocked by browser'));
+  }
+</script>
+
+</html> 
